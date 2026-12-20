@@ -61,7 +61,12 @@ class VGGEncoder(nn.Module):
       nn.ReLU() # relu5-4
     )
 
-    self.vgg.load_state_dict(torch.load(vgg_path))
+    # self.vgg.load_state_dict(torch.load(vgg_path))
+
+    #for rendering on CPU, we need to load the model on CPU as well
+    self.vgg.load_state_dict(
+    torch.load(vgg_path, map_location="cpu", weights_only=False)
+    )
     self.vgg = nn.Sequential(*list(self.vgg.children())[:31]) # keep only layers up to relu4-1
     enc_layers = list(self.vgg.children())
     self.enc_1 = nn.Sequential(*enc_layers[:4]) # input -> relu1-2
