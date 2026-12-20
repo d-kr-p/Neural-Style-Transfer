@@ -3,8 +3,8 @@ Flask_Bootstrap
 flask_wtf
 numpy
 Pillow
-torch
-torchvision
+# torch
+# torchvision
 tqdm
 Werkzeug
 WTForms
